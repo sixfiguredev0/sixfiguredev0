@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v1 (README.md) vs v2 (README.v2.md), each forced into GitHub's dark and light theme. Not part of the profile. -->
+<!-- v1 (README.v1.md) vs v2 (README.md, live), each forced into GitHub's dark and light theme. Not part of the profile. -->
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>v1 vs v2</title>
 <style>
 body{margin:0;padding:16px;background:#6e7681;font:16px/1.5 -apple-system,Segoe UI,sans-serif}
@@ -9,10 +9,10 @@ h2{max-width:830px;margin:28px auto 8px;font-size:15px;color:#fff}
 .light{background:#fff;color:#1f2328;border:1px solid #d1d9e0}.light a{color:#0969da}
 </style></head>
 <body>
-<h2>v1.0 (live), dark</h2><article class="box dark" data-src="README.md" data-theme="dark"></article>
-<h2>v2 (puzzle), dark</h2><article class="box dark" data-src="README.v2.md" data-theme="dark"></article>
-<h2>v1.0 (live), light</h2><article class="box light" data-src="README.md" data-theme="light"></article>
-<h2>v2 (puzzle), light</h2><article class="box light" data-src="README.v2.md" data-theme="light"></article>
+<h2>v1.0, dark</h2><article class="box dark" data-src="README.v1.md" data-theme="dark"></article>
+<h2>v2 (puzzle, live), dark</h2><article class="box dark" data-src="README.md" data-theme="dark"></article>
+<h2>v1.0, light</h2><article class="box light" data-src="README.v1.md" data-theme="light"></article>
+<h2>v2 (puzzle, live), light</h2><article class="box light" data-src="README.md" data-theme="light"></article>
 <script>
 // drop the <source> that follows the system theme and point each img at the forced theme's file
 for (const el of document.querySelectorAll('[data-src]'))
