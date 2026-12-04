@@ -55,12 +55,12 @@ TPL = """<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBo
     <text x="520" y="100" text-anchor="end">{arrow}</text>
   </g>
   <line x1="96" y1="116" x2="520" y2="116" stroke="#3a3a3e"/>
-  <text x="94" y="182" class="serif" font-size="50" font-style="italic" fill="#f4f1ea" letter-spacing="-1">{title}.</text>
+  <text x="94" y="173" class="serif" font-size="50" font-style="italic" fill="#f4f1ea" letter-spacing="-1">{title}.</text>
   <g class="sans" font-size="19" fill="#a9a6a0">
-    <text x="96" y="222">{l1}</text>
-    <text x="96" y="247">{l2}</text>
+    <text x="96" y="213">{l1}</text>
+    <text x="96" y="238">{l2}</text>
   </g>
-  <text x="96" y="280" class="mono" font-size="15" fill="#7a7a80">{stack}</text>
+  <text x="96" y="271" class="mono" font-size="15" fill="#7a7a80">{stack}</text>
 </svg>
 """
 
