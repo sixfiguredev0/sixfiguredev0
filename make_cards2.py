@@ -10,6 +10,8 @@ W, H, M = 600, 340, 46        # box, margin left for tabs and shadow
 S, DEPTH = 150, .75           # knob span along an edge, depth factor
 
 # sides per card (top, right, bottom, left): 1 tab out, -1 socket in, 0 flat outer edge
+# screentone starts in the corner that faces the middle of the 2x2 grid, so the four meet at one bright point
+TONE = {"signal": (1, 1), "kampus": (0, 1), "saykey": (1, 0), "knightline": (0, 0)}
 SIDES = {"signal": (0, 1, 1, 0), "kampus": (0, 0, 1, -1), "saykey": (-1, 1, 0, 0), "knightline": (-1, 0, 0, -1)}
 
 
@@ -46,7 +48,7 @@ TPL = """<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBo
     <pattern id="tone" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <circle cx="3.5" cy="3.5" r="1.3" fill="#f4f1ea"/>
     </pattern>
-    <radialGradient id="tf" cx="1" cy="0" r=".9"><stop offset="0" stop-color="white" stop-opacity=".5"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <radialGradient id="tf" cx="{tcx}" cy="{tcy}" r=".9"><stop offset="0" stop-color="white" stop-opacity=".5"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
     <mask id="tm"><rect width="{W}" height="{H}" fill="url(#tf)"/></mask>
   </defs>
   {body}
@@ -77,7 +79,8 @@ out = Path(__file__).parent / "src"
 for slug, num, kind, title, (l1, l2), stack in CARDS:
     missing = slug == "signal"
     body = (MISSING if missing else SOLID).format(W=W, H=H)
-    svg = TPL.format(W=W, H=H, path=piece(SIDES[slug]), body=body, num=num,
+    tcx, tcy = TONE[slug]
+    svg = TPL.format(W=W, H=H, tcx=tcx, tcy=tcy, path=piece(SIDES[slug]), body=body, num=num,
                      kind=escape("the missing piece, private beta" if missing else kind),
                      arrow="" if missing else "&#8599;",
                      title=escape(title), l1=escape(l1), l2=escape(l2), stack=escape(stack))
