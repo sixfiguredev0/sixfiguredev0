@@ -39,7 +39,8 @@ TPL = """<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBo
 """
 
 out = Path(__file__).parent / "src"
-for slug, num, kind, title, (l1, l2), stack in CARDS:
+if __name__ == "__main__":
+  for slug, num, kind, title, (l1, l2), stack in CARDS:
     svg = TPL.format(num=num, kind=escape(kind), title=escape(title), l1=escape(l1), l2=escape(l2), stack=escape(stack))
     (out / f"card-{slug}.svg").write_text(svg, encoding="utf-8")
     print("wrote", f"card-{slug}.svg")
