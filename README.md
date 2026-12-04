@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Yasen Katevski. AI student at the Technical University of Sofia. I build the software Sofia's institutions forgot to."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Yasen Katevski. AI student at the Technical University of Sofia. My university's email was so bad I rebuilt it. Then I went after the city."></picture>
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-signal-dark.svg"><img src="assets/card-signal-light.svg" width="49%" alt="SignalDoNikude: open data on Call Sofia, the city's complaint line. Private beta."></picture>

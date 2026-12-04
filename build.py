@@ -6,6 +6,7 @@ Run: py -3 make_cards.py && py -3 build.py
 import base64
 import html
 import io
+import json
 import re
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 ROOT = Path(__file__).parent
+STATS = json.loads((ROOT / "stats.json").read_text(encoding="utf-8"))
 FACES = [  # (family used in src CSS, style, file)
     ("Playfair", "normal", "PlayfairDisplay.ttf"),
     ("Playfair", "italic", "PlayfairDisplay-Italic.ttf"),
@@ -40,6 +42,9 @@ def subset_woff(path: Path, text: str) -> bytes:
 
 def build(src: Path) -> None:
     svg = src.read_text(encoding="utf-8")
+    for key, value in STATS.items():  # {{KEY}} placeholders, refreshed by update_stats.py
+        svg = svg.replace("{{" + key + "}}", html.escape(value))
+    assert "{{" not in svg, f"unfilled placeholder in {src.name}"
     # every character inside text content; tags and CSS excluded
     text = html.unescape("".join(re.findall(r">([^<]*)<", svg)))
     faces = []

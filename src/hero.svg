@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-label="Yasen Katevski. I build the software Sofia's institutions forgot to.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-label="Yasen Katevski. My university's email was so bad I rebuilt it. Then I went after the city.">
   <style>
     .serif { font-family: 'Playfair', Georgia, serif; }
     .mono  { font-family: 'JBMono', Consolas, monospace; }
@@ -22,7 +22,7 @@
   <g class="mono fade d1" font-size="18" fill="#8a8a8f">
     <text x="80" y="72">sofia, bulgaria</text>
     <text x="400" y="72">ai student, technical university of sofia</text>
-    <text x="1200" y="72" text-anchor="end">vol. 2026</text>
+    <text x="1200" y="72" text-anchor="end">vol. {{YEAR}}</text>
   </g>
   <line class="rule" x1="80" y1="96" x2="1200" y2="96" stroke="#3a3a3e" stroke-width="1"/>
 
@@ -35,13 +35,13 @@
   <!-- headline: the thread through the projects -->
   <g class="fade d3">
     <g class="serif" fill="#f4f1ea" font-size="34">
-      <text x="740" y="170">I build the software</text>
-      <text x="740" y="212">Sofia's institutions</text>
-      <text x="740" y="254" font-style="italic">forgot to<tspan fill="#ff5b2e">.</tspan></text>
+      <text x="740" y="170">My university's email</text>
+      <text x="740" y="212">was so bad I rebuilt it.</text>
+      <text x="740" y="254" font-style="italic">Then I went after the city<tspan fill="#ff5b2e">.</tspan></text>
     </g>
     <g class="sans" fill="#8a8a8f" font-size="20">
-      <text x="740" y="296">A real inbox for my university. A public</text>
-      <text x="740" y="322">record of where city complaints go.</text>
+      <text x="740" y="296">Kampus Post: the inbox TU Sofia never built.</text>
+      <text x="740" y="322">SignalDoNikude: where complaints go to die.</text>
     </g>
   </g>
 
@@ -60,12 +60,12 @@
   <line x1="80" y1="436" x2="1200" y2="436" stroke="#26262a"/>
   <g class="fade d5">
     <g class="serif" font-size="40" fill="#f4f1ea">
-      <text x="80" y="490">19</text><text x="400" y="490">3</text><text x="720" y="490">364</text><text x="1040" y="490">1</text>
+      <text x="80" y="490">{{AGE}}</text><text x="400" y="490">3</text><text x="720" y="490">{{COMMITS}}</text><text x="1040" y="490">1</text>
     </g>
     <g class="mono" font-size="17" fill="#8a8a8f">
       <text x="136" y="486">years old</text>
       <text x="428" y="486">open source, all live</text>
-      <text x="812" y="486">contributions, 12 mo</text>
+      <text x="820" y="486">commits shipped</text>
       <text x="1068" y="486">private beta</text>
     </g>
   </g>
