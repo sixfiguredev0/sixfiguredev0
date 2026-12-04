@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-label="Yasen Katevski. I build the software Sofia's institutions forgot to.">
+  <style>
+    .serif { font-family: 'Playfair', Georgia, serif; }
+    .mono  { font-family: 'JBMono', Consolas, monospace; }
+    .sans  { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; }
+    .fade  { animation: in .9s cubic-bezier(.2,.7,.2,1) both; }
+    .d1 { animation-delay: .1s } .d2 { animation-delay: .35s } .d3 { animation-delay: .6s } .d4 { animation-delay: .85s } .d5 { animation-delay: 1.1s }
+    @keyframes in { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+    .rule { stroke-dasharray: 1120; animation: draw 1.6s .3s cubic-bezier(.6,0,.2,1) both; }
+    @keyframes draw { from { stroke-dashoffset: 1120 } to { stroke-dashoffset: 0 } }
+    .cyc { opacity: 0; animation: cyc 12s infinite; } .c1 { opacity: 1 }
+    .c2 { animation-delay: 3s } .c3 { animation-delay: 6s } .c4 { animation-delay: 9s }
+    @keyframes cyc { 0%,2% { opacity: 0 } 5%,22% { opacity: 1 } 25%,100% { opacity: 0 } }
+  </style>
+
+  <rect width="1280" height="520" fill="#0b0b0c"/>
+  <g stroke="#ffffff" stroke-opacity=".035">
+    <path d="M80 0V520M400 0V520M720 0V520M1040 0V520"/>
+  </g>
+
+  <!-- meta row -->
+  <g class="mono fade d1" font-size="18" fill="#8a8a8f">
+    <text x="80" y="72">sofia, bulgaria</text>
+    <text x="400" y="72">ai student, technical university of sofia</text>
+    <text x="1200" y="72" text-anchor="end">vol. 2026</text>
+  </g>
+  <line class="rule" x1="80" y1="96" x2="1200" y2="96" stroke="#3a3a3e" stroke-width="1"/>
+
+  <!-- name -->
+  <g class="serif fade d2" fill="#f4f1ea">
+    <text x="72" y="238" font-size="168" letter-spacing="-5">Yasen</text>
+    <text x="72" y="390" font-size="168" letter-spacing="-5" font-style="italic">Katevski<tspan fill="#ff5b2e">.</tspan></text>
+  </g>
+
+  <!-- headline: the thread through the projects -->
+  <g class="fade d3">
+    <g class="serif" fill="#f4f1ea" font-size="34">
+      <text x="740" y="170">I build the software</text>
+      <text x="740" y="212">Sofia's institutions</text>
+      <text x="740" y="254" font-style="italic">forgot to<tspan fill="#ff5b2e">.</tspan></text>
+    </g>
+    <g class="sans" fill="#8a8a8f" font-size="20">
+      <text x="740" y="296">A real inbox for my university. A public</text>
+      <text x="740" y="322">record of where city complaints go.</text>
+    </g>
+  </g>
+
+  <!-- now shipping ticker -->
+  <g class="fade d4">
+    <text x="740" y="364" class="mono" font-size="17" fill="#ff5b2e">now shipping</text>
+    <g class="serif" font-size="32" fill="#f4f1ea" font-style="italic">
+      <text x="740" y="402" class="cyc c1">SignalDoNikude</text>
+      <text x="740" y="402" class="cyc c2">Kampus Post</text>
+      <text x="740" y="402" class="cyc c3">SayKey</text>
+      <text x="740" y="402" class="cyc c4">Knightline</text>
+    </g>
+  </g>
+
+  <!-- stats footer: only facts a visitor can check -->
+  <line x1="80" y1="436" x2="1200" y2="436" stroke="#26262a"/>
+  <g class="fade d5">
+    <g class="serif" font-size="40" fill="#f4f1ea">
+      <text x="80" y="490">19</text><text x="400" y="490">3</text><text x="720" y="490">364</text><text x="1040" y="490">1</text>
+    </g>
+    <g class="mono" font-size="17" fill="#8a8a8f">
+      <text x="136" y="486">years old</text>
+      <text x="428" y="486">open source, all live</text>
+      <text x="812" y="486">contributions, 12 mo</text>
+      <text x="1068" y="486">private beta</text>
+    </g>
+  </g>
+</svg>

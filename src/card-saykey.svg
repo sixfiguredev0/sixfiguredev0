@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="SayKey">
+  <style>
+    .serif { font-family: 'Playfair', Georgia, serif; }
+    .mono  { font-family: 'JBMono', Consolas, monospace; }
+    .sans  { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; }
+  </style>
+  <rect x="0.5" y="0.5" width="599" height="299" rx="4" fill="#0b0b0c" stroke="#26262a"/>
+  <g class="mono" font-size="17" fill="#8a8a8f">
+    <text x="36" y="48"><tspan fill="#ff5b2e">03</tspan>  open source, live</text>
+    <text x="564" y="48" text-anchor="end">&#8599;</text>
+  </g>
+  <line x1="36" y1="66" x2="564" y2="66" stroke="#26262a"/>
+  <text x="34" y="140" class="serif" font-size="52" font-style="italic" fill="#f4f1ea" letter-spacing="-1">SayKey<tspan fill="#ff5b2e">.</tspan></text>
+  <g class="sans" font-size="21" fill="#a9a6a0">
+    <text x="36" y="188">Press a key, talk, paste. Windows dictation with</text>
+    <text x="36" y="218">Deepgram nova-3 and offline Whisper. 2 MB idle.</text>
+  </g>
+  <text x="36" y="266" class="mono" font-size="16" fill="#7a7a80">python · windows</text>
+</svg>

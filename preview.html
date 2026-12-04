@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- local stand-in for GitHub's README box; renders README.md (pure HTML) as-is -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>profile preview</title>
+<style>
+body{margin:0;padding:16px;background:#fff;color:#1f2328;font:16px/1.5 -apple-system,Segoe UI,sans-serif}
+.box{max-width:830px;margin:auto;border:1px solid #d1d9e0;border-radius:6px;padding:24px}
+a{color:#0969da}
+@media (prefers-color-scheme: dark){body{background:#0d1117;color:#e6edf3}.box{border-color:#30363d}a{color:#4493f8}}
+</style></head>
+<body><article class="box" id="readme"></article>
+<script>fetch('README.md?'+Date.now()).then(r=>r.text()).then(t=>readme.innerHTML=t)</script>
+</body></html>
