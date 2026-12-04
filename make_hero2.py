@@ -48,9 +48,7 @@ def knob(x, z):
 
 def floor():
     paths = []
-    for z in range(1, 8):
-        reach = int(640 * z / (K * 1.15)) + 2  # only tiles that land on screen
-        for x in range(-reach, reach):
+    for x, z in visible_tiles():
             s = knob(x, z)
             paths.append(d_of(edge_pts(x, z, x + 1, z, s)))   # across
             paths.append(d_of(edge_pts(x, z, x, z + 1, -s)))  # into depth
@@ -68,6 +66,42 @@ def tile(x, z):
 
 SLOT = (0, 3)  # the empty floor slot the falling piece snaps into; its column runs between name and headline
 SLOT_X, SLOT_Y = project(SLOT[0] + .5, SLOT[1] + .5)
+
+# The wave: each impact sends an elliptical ripple across the floor; every tile flips colour as the ripple
+# reaches it. Two drops per loop: the first wave inverts the floor, the second flips it back.
+DROP = 10            # seconds per drop cycle
+IMPACT = 7.3         # impact time within a drop cycle (73% of .drop)
+RX, RY = 70, 16      # ripple ellipse at scale 1
+WAVE = 1.8           # seconds for the ripple to cross the whole floor
+S0 = .7              # ripple scale at impact
+
+
+def visible_tiles():
+    for z in range(1, 8):
+        reach = int(640 * z / (K * 1.15)) + 3  # only tiles that land on screen, plus a margin
+        for x in range(-reach, reach):
+            yield x, z
+
+
+def reach_scale(x, z):
+    """Ripple scale at which the ellipse edge reaches the tile's centre."""
+    cx, cy = project(x + .5, z + .5)
+    return ((cx - SLOT_X) ** 2 + ((cy - SLOT_Y) * RX / RY) ** 2) ** .5 / RX
+
+
+S_MAX = max(reach_scale(x, z) for x, z in visible_tiles()) + .5
+
+
+def tiles():
+    out = []
+    for x, z in visible_tiles():
+        delay = max(0, reach_scale(x, z) - S0) / (S_MAX - S0) * WAVE
+        out.append(f'<path class="inv" style="animation-delay:{delay:.2f}s" d="{tile(x, z)}"/>')
+    return "\n      ".join(out)
+
+
+def pct(seconds, period):
+    return f"{seconds / period * 100:.2f}%"
 
 
 PIECE = ("M0 0L35 0C35-5 30-10 30-17C30-27 40-32 50-32C60-32 70-27 70-17C70-10 65-5 65 0L100 0"
@@ -99,8 +133,7 @@ def pieces():
 def snap():
     """One piece falls from above and locks into the empty slot, every 10 s."""
     return f"""<path d="{tile(*SLOT)}" fill="url(#tone)" opacity=".5"/>
-  <path d="{tile(*SLOT)}" class="lock" fill="#f4f1ea"/>
-  <ellipse cx="{SLOT_X:.0f}" cy="{SLOT_Y:.0f}" rx="70" ry="16" class="ripple" fill="none" stroke="#f4f1ea" stroke-width="2"/>
+  <path d="{tile(*SLOT)}" class="lock" fill="#ffffff" style="mix-blend-mode:difference"/>
   <g transform="translate({SLOT_X:.0f} {SLOT_Y:.0f})"><g class="drop"><g transform="translate(-58 -50)">
     <use href="#pc" x="5" y="7" fill="#3a3a3e"/><use href="#pc" fill="#f4f1ea"/></g></g></g>"""
 
@@ -129,8 +162,19 @@ SVG = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
     }}
     .lock {{ animation: lock 10s infinite; opacity: 0; }}
     @keyframes lock {{ 0%, 72.5% {{ opacity: 0 }} 74% {{ opacity: 1 }} 82%, 94% {{ opacity: .55 }} 100% {{ opacity: 0 }} }}
-    .ripple {{ animation: ripple 10s infinite; opacity: 0; }}
-    @keyframes ripple {{ 0%, 73% {{ opacity: 0; transform: scale(.6) }} 74% {{ opacity: .9; transform: scale(.7) }} 88%, 100% {{ opacity: 0; transform: scale(2.2) }} }}
+    .ripple {{ animation: ripple {DROP}s infinite; opacity: 0; }}
+    @keyframes ripple {{
+      0%, {pct(IMPACT - .05, DROP)} {{ opacity: 0; transform: scale({S0}) }}
+      {pct(IMPACT, DROP)} {{ opacity: .9; transform: scale({S0}); animation-timing-function: linear }}
+      {pct(IMPACT + WAVE, DROP)}, 100% {{ opacity: 0; transform: scale({S_MAX:.1f}) }}
+    }}
+    /* tiles: on with the first wave, off with the second; each tile's delay is when the ripple reaches it */
+    .inv {{ fill: #f4f1ea; fill-opacity: 0; animation: inv {2 * DROP}s infinite; }}
+    @keyframes inv {{
+      0%, {pct(IMPACT, 2 * DROP)} {{ fill-opacity: 0 }}
+      {pct(IMPACT + .35, 2 * DROP)}, {pct(DROP + IMPACT, 2 * DROP)} {{ fill-opacity: 1 }}
+      {pct(DROP + IMPACT + .35, 2 * DROP)}, 100% {{ fill-opacity: 0 }}
+    }}
     .cyc {{ opacity: 0; animation: cyc 12s infinite; }} .c1 {{ opacity: 1 }}
     .c2 {{ animation-delay: 3s }} .c3 {{ animation-delay: 6s }} .c4 {{ animation-delay: 9s }}
     @keyframes cyc {{ 0%,2% {{ opacity: 0 }} 5%,22% {{ opacity: 1 }} 25%,100% {{ opacity: 0 }} }}
@@ -153,8 +197,17 @@ SVG = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
   <rect width="{W}" height="{H}" fill="url(#tone)" mask="url(#toneMask)"/>
 
   <!-- puzzle floor in perspective -->
-  <g mask="url(#floorMask)" fill="none" stroke="#f4f1ea" stroke-width="1.6" stroke-linejoin="round">
+  <g mask="url(#floorMask)">
+    <!-- the mask isolates this group, so the difference blend needs its own copy of the background -->
+    <rect y="{HORIZON}" width="{W}" height="{H - HORIZON}" fill="#0b0b0c"/>
+    <g>
+      {tiles()}
+    </g>
+    <!-- pure white + difference: lines and ripple stay visible on both the plain and the flipped floor, in both themes -->
+    <g fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" style="mix-blend-mode:difference">
       {floor()}
+      <ellipse cx="{SLOT_X:.0f}" cy="{SLOT_Y:.0f}" rx="{RX}" ry="{RY}" class="ripple" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    </g>
   </g>
 
   <!-- the slot and the piece that falls into it -->
