@@ -68,8 +68,9 @@ TPL = """<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBo
 SOLID = """<use href="#p" x="6" y="8" fill="#3a3a3e"/>
   <use href="#p" fill="#0b0b0c" stroke="#f4f1ea" stroke-width="2"/>
   <rect width="{W}" height="{H}" fill="url(#tone)" mask="url(#tm)" clip-path="url(#clip)"/>"""
-# the missing piece: just the slot, dashed, filled with tone
-MISSING = """<use href="#p" fill="url(#tone)" opacity=".35"/>
+# the missing piece: no thick edge, dashed outline; solid face keeps the text readable
+MISSING = """<use href="#p" fill="#0b0b0c"/>
+  <rect width="{W}" height="{H}" fill="url(#tone)" mask="url(#tm)" clip-path="url(#clip)"/>
   <use href="#p" fill="none" stroke="#f4f1ea" stroke-width="2" stroke-dasharray="9 7"/>"""
 
 out = Path(__file__).parent / "src"
